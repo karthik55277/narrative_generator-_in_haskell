@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behavioral Narrative Generator — Security Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <div>
+          <h1>Behavioral Narrative Generator</h1>
+          <p>AI-Assisted Explainable Security Alert System</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="connection-dot" class="dot dot-green"></span>
+        <span id="connection-label">Live</span>
+        <span class="divider">|</span>
+        <span id="last-updated">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Metric Cards -->
+    <section class="metrics-grid" aria-label="System Metrics">
+      <div class="metric-card" id="card-cpu">
+        <div class="metric-icon">⚡</div>
+        <div class="metric-body">
+          <span class="metric-label">CPU Usage</span>
+          <span class="metric-value" id="val-cpu">—</span>
+        </div>
+        <div class="metric-bar-wrap"><div class="metric-bar" id="bar-cpu"></div></div>
+      </div>
+      <div class="metric-card" id="card-mem">
+        <div class="metric-icon">🧠</div>
+        <div class="metric-body">
+          <span class="metric-label">Memory Usage</span>
+          <span class="metric-value" id="val-mem">—</span>
+        </div>
+        <div class="metric-bar-wrap"><div class="metric-bar" id="bar-mem"></div></div>
+      </div>
+      <div class="metric-card" id="card-logins">
+        <div class="metric-icon">🔐</div>
+        <div class="metric-body">
+          <span class="metric-label">Login Attempts</span>
+          <span class="metric-value" id="val-logins">—</span>
+        </div>
+        <div class="metric-bar-wrap"><div class="metric-bar" id="bar-logins"></div></div>
+      </div>
+      <div class="metric-card" id="card-net">
+        <div class="metric-icon">🌐</div>
+        <div class="metric-body">
+          <span class="metric-label">Network Traffic</span>
+          <span class="metric-value" id="val-net">—</span>
+        </div>
+        <div class="metric-bar-wrap"><div class="metric-bar" id="bar-net"></div></div>
+      </div>
+    </section>
+
+    <!-- Summary Stats -->
+    <section class="stats-row" aria-label="Alert Statistics">
+      <div class="stat-box">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-lbl">Total Alerts</span>
+      </div>
+      <div class="stat-box stat-critical">
+        <span class="stat-num" id="stat-critical">0</span>
+        <span class="stat-lbl">Critical</span>
+      </div>
+      <div class="stat-box stat-high">
+        <span class="stat-num" id="stat-high">0</span>
+        <span class="stat-lbl">High</span>
+      </div>
+      <div class="stat-box stat-medium">
+        <span class="stat-num" id="stat-medium">0</span>
+        <span class="stat-lbl">Medium</span>
+      </div>
+      <div class="stat-box stat-normal">
+        <span class="stat-num" id="stat-normal">0</span>
+        <span class="stat-lbl">Normal</span>
+      </div>
+    </section>
+
+    <!-- Alert Feed -->
+    <section class="alerts-section" aria-label="Alert Feed">
+      <div class="alerts-header">
+        <h2>Live Alert Feed</h2>
+        <button id="btn-clear" onclick="clearAlerts()">Clear</button>
+      </div>
+      <div id="alert-feed" role="log" aria-live="polite">
+        <div class="empty-state">Waiting for data from the system...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Behavioral Narrative Generator &copy; 2025 &mdash; Haskell + Python + ML</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+cabal-version:      3.0
+name:               behavioral-narrative
+version:            1.0.0
+synopsis:           AI-Assisted Explainable Security Alert System — Haskell Core
+author:             Your Name
+license:            MIT
+
+executable behavioral-narrative
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Types, SSLModel, Anomaly, NLG, Simulator, Utils, APIClient
+  build-depends:
+      base        >= 4.14
+    , time        >= 1.9
+    , random      >= 1.2
+    , http-conduit >= 2.3
+    , bytestring  >= 0.11
+  default-language: Haskell2010
+  ghc-options:      -Wall -O2
